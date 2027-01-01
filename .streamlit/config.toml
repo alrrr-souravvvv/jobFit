@@ -1,0 +1,21 @@
+[theme]
+base = "light"
+primaryColor = "#0e5a45"
+backgroundColor = "#f6f3ec"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#181917"
+borderColor = "#d9d2c5"
+baseRadius = "0.65rem"
+showSidebarBorder = true
+
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 5
+# Streamlit's own first-run terminal prompt asks for an email. JobFit does
+# not need one, so skip it (separate from app code; usage stats stay off).
+showEmailPrompt = false
+
+[client]
+toolbarMode = "minimal"

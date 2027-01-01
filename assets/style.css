@@ -1,0 +1,1966 @@
+/* JobFit interface styles.
+   Tokens live here; Streamlit's own colours are set in .streamlit/config.toml. */
+
+:root {
+  --jf-paper: #f6f3ec;
+  --jf-surface: #ffffff;
+  --jf-surface-soft: #fbf9f5;
+  --jf-ink: #181917;
+  --jf-ink-soft: #3a3d38;
+  --jf-muted: #5c615a;
+  --jf-line: #e3ddd1;
+  --jf-line-strong: #c9bead;
+  --jf-accent: #0e5a45;
+  --jf-accent-strong: #0a4535;
+  --jf-accent-soft: #e2f0e9;
+  --jf-sans: "Source Sans", "Source Sans 3", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --jf-display: "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Book Antiqua", Georgia, serif;
+  --jf-radius: 16px;
+  --jf-shadow: 0 22px 44px -32px rgba(24, 25, 23, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   Streamlit chrome
+   -------------------------------------------------------------------------- */
+
+.stApp {
+  background:
+    radial-gradient(1100px 460px at 92% -6%, rgba(14, 90, 69, 0.1), transparent 62%),
+    var(--jf-paper);
+  color: var(--jf-ink);
+  font-family: var(--jf-sans);
+}
+
+header[data-testid="stHeader"] {
+  background: transparent;
+  height: 2.5rem;
+}
+
+[data-testid="stDecoration"] {
+  display: none;
+}
+
+/* The toolbar holds the button that reopens a collapsed sidebar, so it must
+   stay visible; with toolbarMode="minimal" it contains nothing else. */
+[data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapseButton"] button {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--jf-line);
+  border-radius: 10px;
+  background: var(--jf-surface);
+  color: var(--jf-ink);
+}
+
+/* Streamlit only reveals the collapse button on hover; keep it visible for
+   touch and keyboard users too. */
+[data-testid="stSidebarCollapseButton"] button {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+[data-testid="stExpandSidebarButton"] {
+  margin: 0.35rem 0 0 0.55rem;
+}
+
+[data-testid="stExpandSidebarButton"]:hover,
+[data-testid="stSidebarCollapseButton"] button:hover {
+  border-color: var(--jf-accent);
+  color: var(--jf-accent-strong);
+}
+
+[data-testid="stExpandSidebarButton"]:focus-visible,
+[data-testid="stSidebarCollapseButton"] button:focus-visible {
+  outline: 2px solid var(--jf-accent) !important;
+  outline-offset: 2px !important;
+}
+
+.stMainBlockContainer {
+  max-width: 1280px;
+  padding: 1.5rem 2.6rem 3.2rem;
+}
+
+section[data-testid="stSidebar"] {
+  background: #f1ede4;
+  border-right: 1px solid var(--jf-line);
+}
+
+/* Streamlit writes the sidebar width inline; only override it while expanded
+   so the collapse animation and the mobile drawer keep working. */
+section[data-testid="stSidebar"][aria-expanded="true"] {
+  width: 20rem !important;
+  min-width: 20rem !important;
+}
+
+[data-testid="stSidebarHeader"] {
+  height: auto;
+  min-height: 2.9rem;
+  align-items: center;
+  padding: 0.35rem 0.75rem 0.2rem;
+}
+
+[data-testid="stSidebarUserContent"] {
+  padding: 0.3rem 1.2rem 2.4rem;
+}
+
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="stSidebarCollapseButton"] button {
+  border-radius: 10px;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+  gap: 1.9rem;
+  border-bottom: 1px solid var(--jf-line);
+}
+
+.stTabs [data-baseweb="tab"] {
+  height: auto;
+  padding: 0.55rem 0 0.8rem;
+  background: transparent;
+  color: var(--jf-muted);
+  font-family: var(--jf-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+  color: var(--jf-ink);
+}
+
+.stTabs [data-baseweb="tab"][aria-selected="true"] {
+  color: var(--jf-ink);
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+  background-color: var(--jf-accent);
+  height: 2px;
+}
+
+.stTabs [data-baseweb="tab-border"] {
+  display: none;
+}
+
+.stTabs [data-baseweb="tab-panel"] {
+  padding-top: 1.35rem;
+}
+
+/* Widgets shared across sidebar and main */
+.stButton > button,
+.stDownloadButton > button {
+  min-height: 2.5rem;
+  border-radius: 10px;
+  font-family: var(--jf-sans);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.stButton > button[kind="secondary"] {
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-line-strong);
+  color: var(--jf-ink);
+}
+
+.stButton > button[kind="secondary"]:hover {
+  border-color: var(--jf-accent);
+  color: var(--jf-accent-strong);
+  background: var(--jf-surface);
+}
+
+.stButton > button[kind="primary"] {
+  box-shadow: 0 14px 24px -16px rgba(14, 90, 69, 0.85);
+}
+
+.stButton > button:focus-visible,
+.stDownloadButton > button:focus-visible,
+.stTextInput input:focus-visible,
+.stTextArea textarea:focus-visible,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within,
+[data-testid="stFileUploaderDropzone"] button:focus-visible,
+[data-testid="stSidebarCollapsedControl"] button:focus-visible,
+[data-testid="stSidebarCollapseButton"] button:focus-visible,
+.stTabs [data-baseweb="tab"]:focus-visible {
+  outline: 2px solid var(--jf-accent) !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+
+/* Streamlit's toggle keeps its checkbox input at 0×0, so the native focus
+   ring lands on nothing. Draw the ring on the visible switch instead. */
+[data-testid="stCheckbox"] label:has(input:focus-visible) > div:first-of-type {
+  outline: 2px solid var(--jf-accent);
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
+
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--jf-ink);
+}
+
+@media (min-width: 641px) {
+  [data-testid="stSidebar"] .stTextInput input,
+  [data-testid="stSidebar"] .stTextArea textarea,
+  [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [value],
+  [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] input {
+    font-size: 0.88rem;
+  }
+}
+
+/* Sidebar fields sit on the darker paper, so give them white surfaces. */
+[data-testid="stSidebar"] .stTextInput [data-baseweb="input"],
+[data-testid="stSidebar"] .stTextInput [data-baseweb="base-input"],
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+  background-color: var(--jf-surface);
+  border-color: var(--jf-line-strong);
+}
+
+[data-testid="stSidebar"] [data-testid="stCheckbox"],
+[data-testid="stSidebar"] [data-testid="stCheckbox"] label {
+  width: 100%;
+}
+
+[data-testid="stSidebar"] [data-testid="stCheckbox"] label > div:last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+[data-testid="stSidebar"] [data-testid="stCheckbox"] [data-testid="stWidgetLabel"] p {
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+  background: var(--jf-surface);
+  border: 1px dashed var(--jf-line-strong);
+  border-radius: 12px;
+  padding: 0.8rem 0.75rem;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+  border-color: var(--jf-accent);
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"] > div > span {
+  font-size: 0.8rem;
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"] > div > small {
+  font-size: 0.7rem;
+  color: var(--jf-muted);
+}
+
+/* Streamlit renders the uploaded file size at 60% ink, which drops below
+   AA contrast on the paper sidebar. Use the muted token instead. */
+[data-testid="stFileUploaderFile"] small {
+  color: var(--jf-muted) !important;
+}
+
+[data-testid="stExpander"] details {
+  border: 1px solid var(--jf-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  overflow: hidden;
+}
+
+[data-testid="stExpander"] details summary {
+  padding: 0.65rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--jf-ink);
+}
+
+[data-testid="stExpander"] details summary p {
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+[data-testid="stExpander"] details summary:hover {
+  color: var(--jf-accent-strong);
+}
+
+[data-testid="stExpander"] details summary:focus-visible {
+  outline: 2px solid var(--jf-accent);
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+
+[data-testid="stAlert"] {
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar brand, resume card, footer note
+   -------------------------------------------------------------------------- */
+
+.jf-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  margin: 0 0 0.3rem;
+}
+
+.jf-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 10px;
+  background: var(--jf-accent);
+  color: #ffffff;
+  font-family: var(--jf-display);
+  font-style: italic;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1;
+  flex: none;
+}
+
+.jf-brand-name {
+  margin: 0;
+  font-family: var(--jf-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--jf-ink);
+}
+
+.jf-brand-tag {
+  margin: 0.14rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--jf-muted);
+}
+
+.jf-side-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0.35rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--jf-muted);
+}
+
+.jf-side-title span {
+  color: var(--jf-accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.jf-side-note {
+  margin: 0.35rem 0 0.2rem;
+  font-size: 0.73rem;
+  line-height: 1.5;
+  color: var(--jf-muted);
+}
+
+.jf-side-foot {
+  margin: 1.15rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--jf-line);
+  font-size: 0.73rem;
+  line-height: 1.5;
+  color: var(--jf-muted);
+}
+
+.jf-resume-card {
+  margin: 0.55rem 0 0.4rem;
+  padding: 0.8rem 0.85rem 0.85rem;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-line);
+  border-radius: 14px;
+}
+
+.jf-resume-name {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.15rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--jf-ink);
+  overflow-wrap: anywhere;
+}
+
+.jf-resume-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--jf-accent);
+  flex: none;
+}
+
+.jf-resume-meta {
+  margin: 0 0 0.45rem;
+  font-size: 0.75rem;
+  color: var(--jf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-resume-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--jf-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Shared custom typography
+   -------------------------------------------------------------------------- */
+
+.jf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jf-accent);
+}
+
+.jf-eyebrow-mark {
+  display: inline-block;
+  width: 1.4rem;
+  height: 2px;
+  background: var(--jf-accent);
+}
+
+.jf-lede {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.58;
+  color: var(--jf-ink-soft);
+  text-wrap: pretty;
+}
+
+.jf-muted {
+  color: var(--jf-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.jf-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.6rem 3rem;
+  align-items: end;
+  margin-bottom: 1.3rem;
+  padding-bottom: 1.7rem;
+  border-bottom: 1px solid var(--jf-line);
+}
+
+.jf-hero h1 {
+  margin: 0 0 0.9rem;
+  max-width: 17ch;
+  font-family: var(--jf-display);
+  font-size: clamp(2.15rem, 1.35rem + 2.75vw, 3.45rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.024em;
+  color: var(--jf-ink);
+  text-wrap: balance;
+}
+
+/* Streamlit appends its own hover link icon to every heading in raw HTML.
+   The hero keeps its semantic <h1>, but the icon is noise here. Other
+   headings are role="heading" paragraphs so Streamlit leaves them alone. */
+.jf-hero h1 [data-testid="stHeaderActionElements"] {
+  display: none;
+}
+
+.jf-hero h1 em {
+  font-style: italic;
+  color: var(--jf-accent);
+}
+
+.jf-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--jf-ink);
+}
+
+.jf-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  min-width: 0;
+  padding: 0.75rem 0.85rem 0.1rem 0;
+  border-right: 1px solid var(--jf-line);
+}
+
+.jf-stat + .jf-stat {
+  padding-left: 0.85rem;
+}
+
+.jf-stat:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.jf-stat-value {
+  margin: 0;
+  font-family: var(--jf-display);
+  font-size: clamp(1.45rem, 1.05rem + 1.3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--jf-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-stat-label {
+  margin: 0.4rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.38;
+  color: var(--jf-muted);
+}
+
+/* The date is longer than the numeric stats; keep it on one line. */
+.jf-stat:last-child .jf-stat-value {
+  font-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Toolbar, result bar, pills, callouts
+   -------------------------------------------------------------------------- */
+
+.jf-toolbar-summary {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--jf-ink-soft);
+}
+
+.jf-toolbar-label {
+  display: inline-block;
+  margin-right: 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--jf-muted);
+}
+
+.jf-resultbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.4rem;
+  margin-top: 0.35rem;
+  padding: 0.8rem 1rem;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-line);
+  border-radius: 14px;
+}
+
+.jf-result-count {
+  margin: 0;
+  font-family: var(--jf-display);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--jf-ink);
+}
+
+.jf-result-count strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-result-count span {
+  font-family: var(--jf-sans);
+  font-size: 0.82rem;
+  color: var(--jf-muted);
+}
+
+.jf-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+}
+
+.jf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.jf-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-pill--live {
+  background: #e2f2e9;
+  color: #0d5c41;
+  border-color: #c3e2d2;
+}
+
+.jf-pill--cached {
+  background: #e8eff6;
+  color: #2a557c;
+  border-color: #cddded;
+}
+
+.jf-pill--failed {
+  background: #f8e7e5;
+  color: #8b3535;
+  border-color: #ecc9c5;
+}
+
+.jf-pill--muted {
+  background: #f1eee8;
+  color: #5c615a;
+  border-color: #ddd6c9;
+}
+
+.jf-pill--keyed {
+  background: #e8eff6;
+  color: #2a557c;
+  border-color: #cddded;
+}
+
+.jf-result-time {
+  font-size: 0.76rem;
+  color: var(--jf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-callout {
+  margin: 0.85rem 0 0;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid;
+  border-radius: 14px;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--jf-ink-soft);
+}
+
+.jf-callout p {
+  margin: 0;
+}
+
+.jf-callout--info {
+  background: #edf4f0;
+  border-color: #cfe0d6;
+}
+
+.jf-callout--warn {
+  background: #fbf2df;
+  border-color: #ead5ab;
+  color: #5a4312;
+}
+
+.jf-callout--error {
+  background: #faeae8;
+  border-color: #edc8c3;
+  color: #7a2f2f;
+}
+
+.jf-callout-title {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  color: var(--jf-ink);
+}
+
+.jf-notes ul {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.jf-notes li {
+  margin: 0.18rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   Source status panel
+   -------------------------------------------------------------------------- */
+
+.jf-sources-summary {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  color: var(--jf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-source-group {
+  margin-top: 0.8rem;
+}
+
+.jf-source-group .jf-source-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.8rem;
+  margin: 0 0 0.4rem;
+  font-family: var(--jf-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--jf-ink);
+}
+
+.jf-source-group-meta {
+  font-weight: 500;
+  font-size: 0.76rem;
+  color: var(--jf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-source-rows {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jf-source-row {
+  padding: 0.42rem 0.6rem;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-line);
+  border-radius: 10px;
+}
+
+.jf-source-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.55rem;
+  font-size: 0.8rem;
+}
+
+.jf-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.jf-status--live {
+  background: #e2f2e9;
+  color: #0d5c41;
+  border-color: #c3e2d2;
+}
+
+.jf-status--fallback,
+.jf-status--cached {
+  background: #fbf2df;
+  color: #7a5510;
+  border-color: #ead5ab;
+}
+
+.jf-status--snapshot {
+  background: #e8eff6;
+  color: #2a557c;
+  border-color: #cddded;
+}
+
+.jf-status--failed {
+  background: #f8e7e5;
+  color: #8b3535;
+  border-color: #ecc9c5;
+}
+
+.jf-status--unavailable {
+  background: #f1eee8;
+  color: #5c615a;
+  border-color: #ddd6c9;
+}
+
+.jf-status--keyed {
+  background: #e8eff6;
+  color: #2a557c;
+  border-color: #cddded;
+}
+
+.jf-source-name {
+  font-weight: 600;
+  color: var(--jf-ink);
+}
+
+.jf-source-jobs,
+.jf-source-time {
+  font-size: 0.76rem;
+  color: var(--jf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-source-note {
+  margin: 0.22rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--jf-muted);
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Job list and cards
+   -------------------------------------------------------------------------- */
+
+.jf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.95rem;
+}
+
+.jf-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.3rem 1.05rem;
+  padding: 1.1rem 1.2rem 0.95rem;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-line);
+  border-radius: var(--jf-radius);
+  box-shadow: 0 1px 0 rgba(24, 25, 23, 0.03);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.jf-card:hover {
+  border-color: var(--jf-line-strong);
+  box-shadow: var(--jf-shadow);
+}
+
+.jf-card:focus-within {
+  border-color: var(--jf-accent);
+}
+
+.jf-card a:focus-visible,
+.jf-card summary:focus-visible,
+.jf-panel a:focus-visible,
+.jf-source-list a:focus-visible {
+  outline: 2px solid var(--jf-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.jf-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 68px;
+  padding-top: 0.1rem;
+}
+
+.jf-ring {
+  display: block;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+}
+
+.jf-ring-track {
+  stroke: #ebe6dc;
+}
+
+.jf-ring-value {
+  stroke: var(--tone);
+}
+
+.jf-ring-num {
+  fill: var(--jf-ink);
+  font-family: var(--jf-sans);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-ring-label {
+  display: inline-block;
+  padding: 0.12rem 0.46rem;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--tone-bg);
+  color: var(--tone);
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.jf-score--strong {
+  --tone: #0d6045;
+  --tone-bg: #e0f1e8;
+}
+
+.jf-score--good {
+  --tone: #2a557c;
+  --tone-bg: #e3edf7;
+}
+
+.jf-score--partial {
+  --tone: #7e560d;
+  --tone-bg: #fbf0d8;
+}
+
+.jf-score--low {
+  --tone: #8b3535;
+  --tone-bg: #f8e7e5;
+}
+
+.jf-score--none {
+  --tone: #5c615a;
+  --tone-bg: #efebe3;
+}
+
+.jf-score--none .jf-ring-num {
+  fill: var(--jf-muted);
+}
+
+.jf-body {
+  min-width: 0;
+}
+
+/* Scoped under the card so this beats Streamlit's `.stMarkdown p { font-size: inherit }`. */
+.jf-card .jf-title {
+  margin: 0 0 0.28rem;
+  font-family: var(--jf-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  color: var(--jf-ink);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.jf-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.jf-title a:hover {
+  color: var(--jf-accent-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.jf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  margin: 0 0 0.45rem;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--jf-muted);
+}
+
+.jf-company {
+  font-weight: 600;
+  color: var(--jf-ink-soft);
+}
+
+.jf-sep {
+  color: var(--jf-line-strong);
+}
+
+.jf-location {
+  overflow-wrap: anywhere;
+}
+
+.jf-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+
+.jf-badge--remote {
+  background: var(--jf-accent-soft);
+  color: var(--jf-accent-strong);
+  border-color: #c3ded1;
+}
+
+.jf-badge--worldwide {
+  background: #f3efe6;
+  color: #5b4a2a;
+  border-color: #e0d4ba;
+}
+
+.jf-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.jf-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.jf-chip-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--jf-muted);
+}
+
+.jf-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.jf-chip--matched {
+  background: #e6f2eb;
+  color: #0d5440;
+  border-color: #c9e1d4;
+}
+
+.jf-chip--missing {
+  background: #fbeeea;
+  color: #86392c;
+  border-color: #f0d2c9;
+}
+
+.jf-chip--neutral {
+  background: #f4f0e8;
+  color: #4d4f49;
+  border-color: #e2dacb;
+}
+
+.jf-chip--more {
+  background: transparent;
+  color: var(--jf-muted);
+  border-color: var(--jf-line-strong);
+  border-style: dashed;
+}
+
+.jf-details {
+  margin-top: 0.55rem;
+}
+
+.jf-details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: -0.2rem;
+  padding: 0.18rem 0.25rem;
+  border-radius: 6px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--jf-accent);
+}
+
+.jf-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.jf-details summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.jf-details[open] summary::before {
+  content: "−";
+}
+
+.jf-details summary:hover {
+  color: var(--jf-accent-strong);
+}
+
+.jf-why {
+  display: grid;
+  gap: 0.42rem;
+  margin: 0.65rem 0 0.15rem;
+  padding: 0.7rem 0.8rem;
+  background: var(--jf-surface-soft);
+  border: 1px solid var(--jf-line);
+  border-radius: 12px;
+}
+
+.jf-why-row {
+  display: grid;
+  grid-template-columns: 6.3rem minmax(0, 1fr);
+  gap: 0.7rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.jf-why-row dt {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jf-muted);
+  padding-top: 0.12rem;
+}
+
+.jf-why-row dd {
+  margin: 0;
+  color: var(--jf-ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.jf-why-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--jf-muted);
+}
+
+.jf-desc {
+  margin: 0.65rem 0 0.1rem;
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--jf-ink-soft);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.jf-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.9rem;
+  grid-column: 1 / -1;
+  margin-top: 0.55rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #efebe3;
+}
+
+.jf-foot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.76rem;
+  color: var(--jf-muted);
+}
+
+/* Source-mandated attribution label on Adzuna cards (at least 116 x 23 px). */
+.jf-card a.jf-attribution {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 116px;
+  min-height: 23px;
+  padding: 0.08rem 0.6rem;
+  border: 1px solid var(--jf-line-strong);
+  border-radius: 999px;
+  background: var(--jf-surface-soft);
+  color: var(--jf-ink-soft);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.jf-card a.jf-attribution:hover {
+  border-color: var(--jf-accent);
+  color: var(--jf-accent-strong);
+  text-decoration: none;
+}
+
+.jf-card a.jf-apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 38px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: var(--jf-accent);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.16s ease;
+}
+
+.jf-card a.jf-apply:hover {
+  background: var(--jf-accent-strong);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.jf-card span.jf-apply--disabled {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--jf-muted);
+  border: 1px dashed var(--jf-line-strong);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.jf-list-foot {
+  margin: 0.8rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--jf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-coverage-note {
+  margin: 0.45rem 0 0;
+  padding: 0.7rem 0.85rem;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--jf-line);
+  border-radius: 12px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--jf-muted);
+}
+
+.jf-coverage-note strong {
+  color: var(--jf-ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Manual board search links (never fetched server-side)
+   -------------------------------------------------------------------------- */
+
+.jf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.jf-boards {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem 0.95rem;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-line);
+  border-radius: 14px;
+}
+
+.jf-boards .jf-boards-title {
+  margin: 0 0 0.2rem;
+  font-family: var(--jf-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--jf-ink);
+}
+
+.jf-boards-note {
+  margin: 0 0 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--jf-muted);
+}
+
+.jf-boards-group + .jf-boards-group {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--jf-line);
+}
+
+.jf-boards-query {
+  margin: 0 0 0.34rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--jf-ink);
+}
+
+.jf-boards-query span {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--jf-muted);
+}
+
+.jf-boards-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jf-boards a.jf-board-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.62rem;
+  background: #f4f0e8;
+  border: 1px solid #e2dacb;
+  border-radius: 999px;
+  color: var(--jf-ink-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.jf-boards a.jf-board-link:hover,
+.jf-boards a.jf-board-link:focus {
+  background: var(--jf-accent-soft);
+  border-color: var(--jf-accent);
+  color: var(--jf-accent-strong);
+  text-decoration: none;
+}
+
+.jf-boards a.jf-board-link:focus-visible {
+  outline: 2px solid var(--jf-accent);
+  outline-offset: 2px;
+}
+
+.jf-board-ext {
+  font-size: 0.72em;
+  color: var(--jf-muted);
+}
+
+.jf-boards a.jf-board-link:hover .jf-board-ext,
+.jf-boards a.jf-board-link:focus .jf-board-ext {
+  color: var(--jf-accent-strong);
+}
+
+/* --------------------------------------------------------------------------
+   Empty state
+   -------------------------------------------------------------------------- */
+
+.jf-empty {
+  margin-top: 0.95rem;
+  padding: 1.7rem 1.5rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px dashed var(--jf-line-strong);
+  border-radius: 18px;
+}
+
+.jf-empty .jf-empty-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--jf-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--jf-ink);
+}
+
+.jf-empty-filters {
+  margin: 0 0 0.7rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--jf-muted);
+}
+
+.jf-suggestions {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--jf-ink-soft);
+}
+
+.jf-suggestions li {
+  margin: 0.25rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   Match-a-JD tab
+   -------------------------------------------------------------------------- */
+
+.jf-tab-head {
+  max-width: 48rem;
+  margin-bottom: 1.25rem;
+}
+
+.jf-tab-head .jf-tab-title {
+  margin: 0 0 0.7rem;
+  font-family: var(--jf-display);
+  font-size: clamp(1.7rem, 1.25rem + 1.7vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--jf-ink);
+  text-wrap: balance;
+}
+
+.jf-jd-placeholder {
+  height: 100%;
+  padding: 1.4rem 1.35rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px dashed var(--jf-line-strong);
+  border-radius: 18px;
+}
+
+.jf-jd-placeholder .jf-jd-placeholder-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--jf-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--jf-ink);
+}
+
+.jf-jd-kicker {
+  margin: 0 0 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--jf-accent);
+}
+
+.jf-plain-list {
+  margin: 0.35rem 0 0.85rem;
+  padding-left: 1.1rem;
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--jf-ink-soft);
+}
+
+.jf-plain-list li {
+  margin: 0.28rem 0;
+}
+
+.jf-jd-hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--jf-muted);
+}
+
+.jf-jd-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--jf-muted);
+}
+
+.jf-jd-panel {
+  padding: 1.25rem 1.3rem 1.15rem;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-line);
+  border-radius: 18px;
+  box-shadow: var(--jf-shadow);
+}
+
+.jf-stale-note {
+  margin: 0 0 0.9rem;
+  padding: 0.55rem 0.7rem;
+  background: #fbf2df;
+  border: 1px solid #ead5ab;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #5a4312;
+}
+
+.jf-jd-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.jf-jd-topcopy {
+  min-width: 0;
+}
+
+.jf-jd-topcopy .jf-jd-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--jf-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--jf-ink);
+}
+
+.jf-jd-lede {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--jf-ink-soft);
+}
+
+.jf-bars {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1rem 0 0.95rem;
+}
+
+.jf-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.28rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--jf-ink);
+}
+
+.jf-bar-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #efeae0;
+  overflow: hidden;
+}
+
+.jf-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--jf-accent);
+}
+
+.jf-bar-note {
+  margin: 0.32rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--jf-muted);
+}
+
+.jf-jd-chips {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+}
+
+.jf-jd-none {
+  margin: 0.25rem 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--jf-muted);
+}
+
+/* --------------------------------------------------------------------------
+   How it works
+   -------------------------------------------------------------------------- */
+
+.jf-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin: 1.15rem 0 1.1rem;
+}
+
+.jf-step {
+  padding: 1.1rem 1.15rem;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-line);
+  border-radius: 16px;
+}
+
+.jf-step-num {
+  display: inline-block;
+  font-family: var(--jf-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--jf-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-step .jf-step-title {
+  margin: 0.3rem 0 0.45rem;
+  font-family: var(--jf-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--jf-ink);
+}
+
+.jf-step p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: var(--jf-ink-soft);
+}
+
+.jf-how-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.jf-panel {
+  padding: 1.15rem 1.25rem;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-line);
+  border-radius: 16px;
+  min-width: 0;
+}
+
+.jf-panel .jf-panel-title {
+  margin: 0 0 0.55rem;
+  font-family: var(--jf-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--jf-ink);
+}
+
+.jf-panel p {
+  margin: 0 0 0.6rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--jf-ink-soft);
+}
+
+.jf-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.jf-panel strong {
+  color: var(--jf-ink);
+}
+
+.jf-panel code {
+  padding: 0.08rem 0.32rem;
+  background: #f1ede5;
+  color: #1e3e33;
+  border-radius: 5px;
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
+}
+
+.jf-source-list {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 0.81rem;
+  line-height: 1.65;
+  color: var(--jf-ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.jf-source-list strong {
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+
+.jf-source-list a {
+  color: var(--jf-accent-strong);
+  text-decoration-color: rgba(14, 90, 69, 0.35);
+  text-underline-offset: 2px;
+}
+
+.jf-source-list a:hover {
+  text-decoration-color: currentColor;
+}
+
+.jf-code {
+  margin: 0.35rem 0 0;
+  padding: 0.75rem 0.85rem;
+  background: #17231e;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: #e7f0eb;
+}
+
+.jf-panel .jf-code code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.jf-bands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
+}
+
+.jf-band {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-band--strong {
+  background: #e0f1e8;
+  color: #0d6045;
+  border-color: #c3e0d2;
+}
+
+.jf-band--good {
+  background: #e3edf7;
+  color: #2a557c;
+  border-color: #cadcee;
+}
+
+.jf-band--partial {
+  background: #fbf0d8;
+  color: #7e560d;
+  border-color: #ecd9b1;
+}
+
+.jf-band--low {
+  background: #f8e7e5;
+  color: #8b3535;
+  border-color: #edcac6;
+}
+
+.jf-privacy {
+  margin-top: 0.95rem;
+  background: var(--jf-surface-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.jf-footer {
+  margin-top: 2.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--jf-line);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--jf-muted);
+}
+
+.jf-footer p {
+  margin: 0 0 0.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .stMainBlockContainer {
+    padding: 1.2rem 1.5rem 2.8rem;
+  }
+
+  .jf-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.3rem;
+    padding-bottom: 1.35rem;
+  }
+
+  .jf-hero h1 {
+    max-width: 20ch;
+  }
+
+  .jf-steps,
+  .jf-how-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .stMainBlockContainer {
+    padding: 0.9rem 0.95rem 2.4rem;
+  }
+
+  .jf-hero {
+    margin-bottom: 1rem;
+    padding-bottom: 1.15rem;
+  }
+
+  .jf-hero h1 {
+    font-size: clamp(1.95rem, 1.4rem + 3.6vw, 2.5rem);
+  }
+
+  .jf-hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .jf-stat {
+    padding-right: 0.55rem;
+  }
+
+  .jf-stat + .jf-stat {
+    padding-left: 0.55rem;
+  }
+
+  .jf-stat-value {
+    font-size: 1.35rem;
+  }
+
+  .jf-stat-label {
+    font-size: 0.68rem;
+  }
+
+  .jf-card {
+    gap: 0.3rem 0.75rem;
+    padding: 0.95rem 0.9rem 0.85rem;
+  }
+
+  .jf-score {
+    min-width: 56px;
+  }
+
+  .jf-ring {
+    width: 56px;
+    height: 56px;
+  }
+
+  .jf-card .jf-title {
+    font-size: 1.15rem;
+  }
+
+  .jf-why-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+
+  .jf-foot {
+    align-items: stretch;
+  }
+
+  .jf-card a.jf-apply,
+  .jf-card span.jf-apply--disabled {
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .stButton > button,
+  .stDownloadButton > button {
+    min-height: 2.75rem;
+  }
+
+  .stTabs [data-baseweb="tab-list"] {
+    gap: 1.15rem;
+  }
+
+  .stTabs [data-baseweb="tab"] {
+    font-size: 0.86rem;
+  }
+
+  .jf-empty,
+  .jf-jd-placeholder,
+  .jf-jd-panel,
+  .jf-panel,
+  .jf-step,
+  .jf-boards {
+    padding: 1.05rem 0.95rem;
+  }
+
+  .jf-boards a.jf-board-link {
+    min-height: 2.25rem;
+    padding: 0.42rem 0.72rem;
+  }
+
+  .jf-jd-top {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Streamlit sometimes keeps columns side by side on narrow screens;
+     stack the app's toolbars and two-column tab layouts instead. */
+  .stMainBlockContainer [data-testid="stHorizontalBlock"] {
+    flex-wrap: wrap;
+  }
+
+  .stMainBlockContainer [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+/* When the sidebar is closed, the page gets a soft top fade so the reopen
+   button never sits directly on top of scrolling text. */
+body:has(section[data-testid="stSidebar"][aria-expanded="false"]) header[data-testid="stHeader"] {
+  height: 4.4rem;
+  background: linear-gradient(
+    to bottom,
+    var(--jf-paper) 0%,
+    var(--jf-paper) 58%,
+    rgba(246, 243, 236, 0) 100%
+  );
+}
+
+body:has(section[data-testid="stSidebar"][aria-expanded="false"]) .stMainBlockContainer {
+  padding-top: 4.15rem;
+}
+
+/* Mobile: a full-width drawer avoids a truncated experience label and makes
+   the upload and filter controls comfortable to tap. */
+@media (max-width: 640px) {
+  section[data-testid="stSidebar"][aria-expanded="true"] {
+    width: 100vw !important;
+    min-width: 100vw !important;
+    max-width: 100vw !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,5 @@
+# Runtime dependencies (tested on Python 3.9.6)
+streamlit==1.50.0
+scikit-learn==1.6.1
+pypdf==6.21.4
+requests==2.32.5
