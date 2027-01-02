@@ -1,5 +1,15 @@
 # JobFit
 
+[Current release guide, optional MiniLM installation and verification](docs/RELEASE.md)
+
+**Upgrade guide** · [Installation, GitHub upload and demo](docs/UPGRADE.md) · [Evaluation](evaluation/README.md) · [Verification and limitations](docs/implementation/FINAL_AUDIT.md)
+
+Choose **Classic** for the original workflow or **Evidence v2** for editable skills, years, requirement-aware ranking, offline latent semantic analysis, job comparison and seven optional additional boards. Use **Saved jobs** to track applications and export or restore JSON. The original snapshot and Classic scorer remain available. The original tabs are now labelled Find jobs, Match JD and Guide.
+
+![Evidence search](docs/screenshots/evidence-1366.png)
+
+## Classic workflow
+
 **Resume-to-role matching for India and remote roles.** Upload a resume, filter for India or remote, and see open jobs ranked by the skills you can prove — with a plain-English reason behind every score and a direct link to the original posting. You can also paste a single job description to see matched skills, gaps, and the exact numbers behind the fit score.
 
 JobFit is a local [Streamlit](https://streamlit.io/) app for students and early-career engineers targeting AI/ML or software roles in India. It is **not** an auto-apply bot, **not** an ATS scanner, and has no accounts, database, or paid APIs. Two optional free keyed sources (Adzuna India and Jooble India) stay off unless you add your own API keys to a local `.env` file.
@@ -81,7 +91,7 @@ Paste a single job description (40–20,000 characters) to compare it against yo
 
 An in-app page explaining where jobs come from, how the snapshot/refresh works, what the score is and isn't, the limits below, and data/attribution. [Mobile view](docs/screenshots/mobile-jd-match.png).
 
-## How matching works
+## How Classic matching works
 
 Skill extraction uses a curated taxonomy of **86 technical skills** with lowercase aliases, matched as whole words (case-insensitive). A skill mentioned 1, 2, or 3+ times in a posting gets weight 1.0, 1.5, or 2.0 respectively.
 
@@ -94,7 +104,7 @@ fit          = round(100 × (0.65 × skill_score + 0.35 × text_score))
 
 - **TF-IDF:** scikit-learn unigrams + bigrams, English stop words, sublinear TF, cosine similarity between the resume and `title + tags + description`.
 - **Why ×12:** raw cosines between a one-page resume and a long posting are small (typically below 0.10), so wording is scaled before being compared with skill evidence. It is capped at 100%.
-- **Why the 4-unit prior:** thin skill lists are shrunk toward zero so a posting that names only one or two skills cannot reach a Good score on keywords alone. The prior is damped by raw coverage, so a posting with **zero** matched skills gets no skill credit even when its wording aligns.
+- **Classic prior limitation** — When the wording signal reaches 1, the adjustment equals raw coverage. Sparse postings may receive full credit. Evidence v2 exposes limited support separately.
 - **No recognised skills in a posting:** the score falls back to raw TF-IDF cosine only, unscaled.
 - **Job text limit:** descriptions are capped at 5,000 characters.
 - **Sort order:** fit score desc, skill coverage desc, wording similarity desc, published date desc, title asc.
@@ -184,7 +194,7 @@ Options: `--path PATH` (or `$JOBFIT_SNAPSHOT_PATH`), `--max-workers N`.
 .venv/bin/pytest
 ```
 
-**207 tests pass** (pytest 8.4.2). The suite covers:
+**247 tests passed on Python 3.12 with MiniLM in the upgrade verification, including all 207 original tests** (pytest 8.4.2). The suite covers:
 
 - skill extraction and alias edge cases (whole-word matching, "Git / GitHub", "Artificial Intelligence")
 - fit-score math, prior damping, no-skill fallback, ranking order, and band thresholds
@@ -198,7 +208,7 @@ Options: `--path PATH` (or `$JOBFIT_SNAPSHOT_PATH`), `--max-workers N`.
 - UI orchestration: filter defaults/parsing, pagination, JD validation, stale-signature logic, pre-filled board deep links (location, remote-only, experience and empty-query variants)
 - component HTML: escaping, heading markup, card/source/board-link/JD/empty/error output, the linked Adzuna attribution label (safe URL/label required), and keyed status pills/rows
 
-**Manual browser QA** was run with Playwright (headless Chrome) on 1 Jan 2027 at 1440×900 and 390×844.
+**Original upstream browser QA, retained as historical context** was run with Playwright (headless Chrome) on 1 Jan 2027 at 1440×900 and 390×844.
 
 *Unconfigured (no `.env`) on the real app:*
 
@@ -230,7 +240,7 @@ Earlier QA passes (steps 1–5) covered resume upload for PDF/TXT/DOCX, broken-P
 
 **Not verified:** Safari/Firefox, real-device mobile browsers, a real screen-reader pass (VoiceOver/NVDA), clicking the Adzuna/Jooble apply links through to their final destination in a logged-in browser, and full end-to-end rendering of every outbound board destination in a logged-in browser — LinkedIn, Naukri, Indeed, foundit, and Google Jobs block headless Chrome/curl, so their URL formats were verified by research and HTTP checks, while Unstop and Internshala loaded with the search term pre-filled during URL verification. The screenshot fixtures live in the gitignored `.qa/` folder; README screenshots live in `docs/screenshots/`.
 
-## Project structure
+## Original project structure and updated test count
 
 ```
 app.py                      Streamlit entry point, session state, page wiring
@@ -253,7 +263,7 @@ assets/style.css            Theme tokens, layout, and Streamlit overrides
 .streamlit/config.toml      Theme, upload cap, telemetry and email prompt off
 scripts/refresh_snapshot.py Manual snapshot build (keyless sources only; the only caller of Remotive)
 data/jobs_snapshot.json     Bundled snapshot (1,374 jobs, 31 Dec 2026; never contains keyed-source jobs)
-tests/                      207 pytest tests
+tests/                      247 pytest tests
 docs/screenshots/           README screenshots
 RESUME_BULLETS.md           Resume bullet suggestions grounded in this project
 ```

@@ -1,3 +1,15 @@
+# JobFit upgrade portfolio notes
+
+Use only contributions you can explain and substantiate.
+
+- Software engineering — Extended an offline Streamlit job search workflow with session-based application tracking, JSON restoration, side-by-side comparison and regression tests.
+- ML engineering — Compared lexical baselines and latent semantic analysis with an explainable ranking heuristic on 48 synthetic judgements, including experience and evidence ablations.
+- Data engineering — Built a versioned public feature index, source quality reporting and optional live integrations for three additional public boards.
+
+## Historical upstream material
+
+The following text describes the original release. Treat any first-person work or verification claim as historical and verify it before reuse.
+
 # Resume bullets — JobFit
 
 Every bullet and number below matches the code, tests, and bundled snapshot (31 Dec 2026). Pick the ones that fit the role you are applying to, and be ready to explain any number you keep.

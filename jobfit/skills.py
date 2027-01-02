@@ -297,6 +297,14 @@ SKILL_PATTERNS: Dict[str, Pattern[str]] = {
 }
 
 
+# Normalisation collapses whitespace before matching. Skip expensive
+# boundary checks when no normalised alias can occur.
+_ALIAS_LITERALS = {
+    spec.name: tuple(normalize_whitespace(a.lower()) for a in spec.aliases)
+    for spec in SKILL_SPECS
+}
+
+
 def extract_skills(text: str) -> Dict[str, int]:
     """Return ``{canonical_skill: occurrence_count}`` in taxonomy order.
 
@@ -310,6 +318,8 @@ def extract_skills(text: str) -> Dict[str, int]:
         return {}
     counts: Dict[str, int] = {}
     for spec in SKILL_SPECS:
+        if not any(a in normalized for a in _ALIAS_LITERALS[spec.name]):
+            continue
         pattern = SKILL_PATTERNS[spec.name]
         count = sum(1 for _ in pattern.finditer(normalized))
         if count:

@@ -1,0 +1,72 @@
+{
+  "scope": "Title-family diagnostic only. No human labels or eligibility assessment.",
+  "pool": 62,
+  "macro_precision5": 0.84,
+  "queries": [
+    {
+      "query": "Python pandas PyTorch statistical modeling scikit-learn predictive models",
+      "available": 15,
+      "precision5": 0.8,
+      "top5": [
+        "d04763be68d00edc",
+        "7d04eef24955b571",
+        "2ae783b404af946c",
+        "9917bdc85c2f7066",
+        "e33110f5dc7a5fa5"
+      ]
+    },
+    {
+      "query": "Java REST APIs Spring SQL Redis distributed services microservices",
+      "available": 15,
+      "precision5": 0.8,
+      "top5": [
+        "0da39a59b314b96a",
+        "63f88aad5cb605de",
+        "4ab9d082c86ff4a9",
+        "1afad97c2c18a19f",
+        "cf03d9d575b31bb5"
+      ]
+    },
+    {
+      "query": "TypeScript React JavaScript CSS HTML accessible interfaces",
+      "available": 6,
+      "precision5": 0.6,
+      "top5": [
+        "89990e6d6b15e9a3",
+        "266930b2972ca395",
+        "2fab4325512dd176",
+        "604840af4e43684b",
+        "66402d848cc18d2a"
+      ]
+    },
+    {
+      "query": "SQL Python ETL Spark data pipelines warehouses",
+      "available": 11,
+      "precision5": 1.0,
+      "top5": [
+        "10678bf8a33082b4",
+        "11e6e0a4c27e8900",
+        "d04763be68d00edc",
+        "4ab9d082c86ff4a9",
+        "5ad8e24d18ffbf30"
+      ]
+    },
+    {
+      "query": "Kubernetes Linux Terraform AWS Docker CI/CD operations",
+      "available": 15,
+      "precision5": 1.0,
+      "top5": [
+        "826396e83523d05e",
+        "41a767c7b464fa07",
+        "58b82ea9a8e51fa8",
+        "637dd8dfb94b4673",
+        "0b0fe279cf4b6a47"
+      ]
+    }
+  ],
+  "early": {
+    "One year minimum": 27,
+    "Entry title only": 56,
+    "Explicit zero minimum": 2
+  }
+}

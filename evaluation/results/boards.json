@@ -1,0 +1,39 @@
+{
+  "Rubrik": {
+    "roles": 42,
+    "entry": [
+      "Product Management Intern",
+      "Product Management Intern",
+      "Software Engineer (CPD) - Winter Intern"
+    ]
+  },
+  "Stripe": {
+    "roles": 43,
+    "entry": [
+      "People Support Associate (Recruitment Coordination)",
+      "People Support Associate (Talent Mobility)"
+    ]
+  },
+  "Databricks": {
+    "roles": 47,
+    "entry": []
+  },
+  "Coinbase": {
+    "roles": 5,
+    "entry": []
+  },
+  "Fam": {
+    "roles": 9,
+    "entry": [
+      "People Operations Intern"
+    ]
+  },
+  "Supabase": {
+    "roles": 40,
+    "entry": []
+  },
+  "ElevenLabs": {
+    "roles": 6,
+    "entry": []
+  }
+}

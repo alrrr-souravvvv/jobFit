@@ -11,7 +11,7 @@ from typing import Any, Dict, List, Tuple
 
 import streamlit as st
 
-from jobfit import components as ui
+from jobfit import components as ui, workspace, extra_boards
 from jobfit.filters import EXPERIENCE_LABELS, EXPERIENCE_LEVELS, SearchFilters
 from jobfit.matcher import MatchResult, order_skills_by_weight
 from jobfit.models import RankedJob, Snapshot
@@ -46,8 +46,8 @@ from jobfit.ui import (
 
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 TAB_FIND = "Find jobs"
-TAB_JD = "Match a job description"
-TAB_HOW = "How it works"
+TAB_JD = "Match JD"
+TAB_HOW = "Guide"
 KEYLESS_LIVE_SOURCES = sum(
     1 for spec in SOURCE_SPECS if not spec.rate_limited and not spec.requires_key
 )
@@ -129,6 +129,9 @@ def _reset_filters() -> None:
 
 
 def _clear_resume() -> None:
+    for key in list(st.session_state):
+        if key.startswith("prof_") or key == "rank_cache":
+            del st.session_state[key]
     st.session_state["resume_text"] = ""
     st.session_state["resume_label"] = ""
     st.session_state["resume_error"] = ""
@@ -318,7 +321,7 @@ def _ranked_jobs(
 # --------------------------------------------------------------------------------------
 
 
-def _render_find_tab(outcome: SearchOutcome, filters: SearchFilters) -> None:
+def _render_find_tab(outcome: SearchOutcome, filters: SearchFilters, _active_profile=None) -> None:
     resume_text = st.session_state.get("resume_text", "")
     has_resume = has_active_resume(resume_text)
 
@@ -382,6 +385,27 @@ def _render_find_tab(outcome: SearchOutcome, filters: SearchFilters) -> None:
             ),
             unsafe_allow_html=True,
         )
+        return
+
+    if st.session_state.get("mode") == "Evidence v2":
+        with st.expander("Source status"):
+            st.markdown(ui.render_source_panel(outcome), unsafe_allow_html=True)
+        with st.expander("Additional India boards · optional"):
+            st.caption("The header covers the original pool. These seven boards are added to Evidence search for this session only. No resume data is sent.")
+            st.text(" · ".join(spec.company for spec in extra_boards.BOARDS))
+            if st.button("Load additional roles") :
+                with st.spinner("Checking public boards…"):
+                    extra, notes = extra_boards.refresh(st.session_state.get("extra_jobs", {}))
+                    st.session_state.update(extra_jobs=extra, extra_notes=notes)
+                st.rerun()
+            for note in st.session_state.get("extra_notes", []):
+                st.text(note)
+            if st.session_state.get("extra_jobs") and st.button("Remove extra boards"):
+                st.session_state.update(extra_jobs={}, extra_notes=[])
+                st.rerun()
+        pool = extra_boards.merged(outcome.jobs, st.session_state.get("extra_jobs"))
+        workspace.quality(pool)
+        workspace.search(pool, filters, resume_text, _active_profile)
         return
 
     signature = ui.result_signature(resume_text, filters, outcome)
@@ -529,6 +553,7 @@ def main() -> None:
     _init_state()
     outcome: SearchOutcome = st.session_state["outcome"]
 
+    mode = st.radio("Search method", ["Classic", "Evidence v2"], horizontal=True, key="mode")
     with st.sidebar:
         st.markdown(
             '<div class="jf-brand"><span class="jf-brand-mark" aria-hidden="true">J</span>'
@@ -545,12 +570,20 @@ def main() -> None:
         )
 
     st.markdown(ui.render_hero(outcome), unsafe_allow_html=True)
-    tab_find, tab_jd, tab_how = st.tabs([TAB_FIND, TAB_JD, TAB_HOW])
+    text = st.session_state.get("resume_text", "")
+    active = workspace.profile(text) if text and mode == "Evidence v2" else None
+    tab_find, tab_jd, tab_how, tracker = st.tabs([TAB_FIND, TAB_JD, TAB_HOW, "Saved jobs"])
+    with tracker:
+        workspace.board(extra_boards.merged(outcome.jobs, st.session_state.get("extra_jobs")))
     with tab_find:
-        _render_find_tab(outcome, filters)
+        _render_find_tab(outcome, filters, active)
     with tab_jd:
-        _render_jd_tab(st.session_state.get("resume_text", ""))
+        if mode == "Classic":
+            _render_jd_tab(text)
+        else:
+            workspace.pasted(text, active)
     with tab_how:
+        st.info("Evidence v2 uses section cues, minimum years and stable vocabulary overlap. Review profile to correct estimated years. Limited evidence means fewer than three skill groups. The scoring formula below applies to Classic.")
         st.markdown(ui.render_how_it_works(outcome), unsafe_allow_html=True)
     st.markdown(ui.render_footer(), unsafe_allow_html=True)
 

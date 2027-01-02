@@ -1,0 +1,446 @@
+{
+  "kind": "synthetic teaching examples, manually specified grades",
+  "profiles": 4,
+  "jobs": 12,
+  "mean": {
+    "overlap": {
+      "MRR": 1.0,
+      "AP": 0.9042,
+      "P@1": 1.0,
+      "R@1": 0.4167,
+      "NDCG@1": 1.0,
+      "P@5": 0.5,
+      "R@5": 1.0,
+      "NDCG@5": 0.9445,
+      "P@10": 0.25,
+      "R@10": 1.0,
+      "NDCG@10": 0.971
+    },
+    "jaccard": {
+      "MRR": 1.0,
+      "AP": 0.9042,
+      "P@1": 1.0,
+      "R@1": 0.4167,
+      "NDCG@1": 1.0,
+      "P@5": 0.5,
+      "R@5": 1.0,
+      "NDCG@5": 0.9435,
+      "P@10": 0.25,
+      "R@10": 1.0,
+      "NDCG@10": 0.9713
+    },
+    "tfidf": {
+      "MRR": 0.875,
+      "AP": 0.8264,
+      "P@1": 0.75,
+      "R@1": 0.3333,
+      "NDCG@1": 0.75,
+      "P@5": 0.45,
+      "R@5": 0.875,
+      "NDCG@5": 0.8783,
+      "P@10": 0.25,
+      "R@10": 1.0,
+      "NDCG@10": 0.911
+    },
+    "bm25": {
+      "MRR": 0.875,
+      "AP": 0.8347,
+      "P@1": 0.75,
+      "R@1": 0.3333,
+      "NDCG@1": 0.75,
+      "P@5": 0.5,
+      "R@5": 1.0,
+      "NDCG@5": 0.8973,
+      "P@10": 0.25,
+      "R@10": 1.0,
+      "NDCG@10": 0.9125
+    },
+    "classic": {
+      "MRR": 0.875,
+      "AP": 0.8472,
+      "P@1": 0.75,
+      "R@1": 0.3333,
+      "NDCG@1": 0.75,
+      "P@5": 0.45,
+      "R@5": 0.9167,
+      "NDCG@5": 0.8794,
+      "P@10": 0.25,
+      "R@10": 1.0,
+      "NDCG@10": 0.9136
+    },
+    "lsa": {
+      "MRR": 0.875,
+      "AP": 0.7937,
+      "P@1": 0.75,
+      "R@1": 0.3333,
+      "NDCG@1": 0.75,
+      "P@5": 0.4,
+      "R@5": 0.7917,
+      "NDCG@5": 0.8164,
+      "P@10": 0.25,
+      "R@10": 1.0,
+      "NDCG@10": 0.8923
+    },
+    "evidence": {
+      "MRR": 1.0,
+      "AP": 1.0,
+      "P@1": 1.0,
+      "R@1": 0.4167,
+      "NDCG@1": 1.0,
+      "P@5": 0.5,
+      "R@5": 1.0,
+      "NDCG@5": 0.9835,
+      "P@10": 0.25,
+      "R@10": 1.0,
+      "NDCG@10": 0.9882
+    },
+    "without_years": {
+      "MRR": 1.0,
+      "AP": 0.9097,
+      "P@1": 1.0,
+      "R@1": 0.4167,
+      "NDCG@1": 1.0,
+      "P@5": 0.5,
+      "R@5": 1.0,
+      "NDCG@5": 0.9307,
+      "P@10": 0.25,
+      "R@10": 1.0,
+      "NDCG@10": 0.9567
+    },
+    "without_context": {
+      "MRR": 1.0,
+      "AP": 1.0,
+      "P@1": 1.0,
+      "R@1": 0.4167,
+      "NDCG@1": 1.0,
+      "P@5": 0.5,
+      "R@5": 1.0,
+      "NDCG@5": 0.9835,
+      "P@10": 0.25,
+      "R@10": 1.0,
+      "NDCG@10": 0.9882
+    },
+    "evidence_lsa": {
+      "MRR": 1.0,
+      "AP": 1.0,
+      "P@1": 1.0,
+      "R@1": 0.4167,
+      "NDCG@1": 1.0,
+      "P@5": 0.5,
+      "R@5": 1.0,
+      "NDCG@5": 0.9835,
+      "P@10": 0.25,
+      "R@10": 1.0,
+      "NDCG@10": 0.9882
+    }
+  },
+  "errors": [
+    {
+      "profile": 0,
+      "method": "overlap",
+      "low_grade_top3": [
+        2,
+        3
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 0,
+      "method": "jaccard",
+      "low_grade_top3": [
+        2,
+        3
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 0,
+      "method": "tfidf",
+      "low_grade_top3": [
+        2,
+        4
+      ],
+      "missed_top5": [
+        7
+      ]
+    },
+    {
+      "profile": 0,
+      "method": "bm25",
+      "low_grade_top3": [
+        2,
+        3
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 0,
+      "method": "classic",
+      "low_grade_top3": [
+        2
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 0,
+      "method": "lsa",
+      "low_grade_top3": [
+        2,
+        8
+      ],
+      "missed_top5": [
+        7
+      ]
+    },
+    {
+      "profile": 0,
+      "method": "evidence",
+      "low_grade_top3": [
+        3
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 0,
+      "method": "without_years",
+      "low_grade_top3": [
+        2
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 0,
+      "method": "without_context",
+      "low_grade_top3": [
+        3
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 0,
+      "method": "evidence_lsa",
+      "low_grade_top3": [
+        3
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 1,
+      "method": "overlap",
+      "low_grade_top3": [
+        1
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 1,
+      "method": "jaccard",
+      "low_grade_top3": [
+        8
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 1,
+      "method": "tfidf",
+      "low_grade_top3": [
+        9
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 1,
+      "method": "bm25",
+      "low_grade_top3": [
+        9
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 1,
+      "method": "classic",
+      "low_grade_top3": [
+        9
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 1,
+      "method": "lsa",
+      "low_grade_top3": [
+        8
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 1,
+      "method": "evidence",
+      "low_grade_top3": [
+        9
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 1,
+      "method": "without_years",
+      "low_grade_top3": [
+        9
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 1,
+      "method": "without_context",
+      "low_grade_top3": [
+        9
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 1,
+      "method": "evidence_lsa",
+      "low_grade_top3": [
+        9
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 2,
+      "method": "overlap",
+      "low_grade_top3": [
+        11
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 2,
+      "method": "jaccard",
+      "low_grade_top3": [
+        11
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 2,
+      "method": "tfidf",
+      "low_grade_top3": [
+        11
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 2,
+      "method": "bm25",
+      "low_grade_top3": [
+        11
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 2,
+      "method": "classic",
+      "low_grade_top3": [
+        11
+      ],
+      "missed_top5": [
+        1
+      ]
+    },
+    {
+      "profile": 2,
+      "method": "lsa",
+      "low_grade_top3": [
+        11
+      ],
+      "missed_top5": [
+        1
+      ]
+    },
+    {
+      "profile": 2,
+      "method": "evidence",
+      "low_grade_top3": [],
+      "missed_top5": []
+    },
+    {
+      "profile": 2,
+      "method": "without_years",
+      "low_grade_top3": [
+        2
+      ],
+      "missed_top5": []
+    },
+    {
+      "profile": 2,
+      "method": "without_context",
+      "low_grade_top3": [],
+      "missed_top5": []
+    },
+    {
+      "profile": 2,
+      "method": "evidence_lsa",
+      "low_grade_top3": [],
+      "missed_top5": []
+    },
+    {
+      "profile": 3,
+      "method": "overlap",
+      "low_grade_top3": [],
+      "missed_top5": []
+    },
+    {
+      "profile": 3,
+      "method": "jaccard",
+      "low_grade_top3": [],
+      "missed_top5": []
+    },
+    {
+      "profile": 3,
+      "method": "tfidf",
+      "low_grade_top3": [],
+      "missed_top5": []
+    },
+    {
+      "profile": 3,
+      "method": "bm25",
+      "low_grade_top3": [],
+      "missed_top5": []
+    },
+    {
+      "profile": 3,
+      "method": "classic",
+      "low_grade_top3": [],
+      "missed_top5": []
+    },
+    {
+      "profile": 3,
+      "method": "lsa",
+      "low_grade_top3": [],
+      "missed_top5": []
+    },
+    {
+      "profile": 3,
+      "method": "evidence",
+      "low_grade_top3": [],
+      "missed_top5": []
+    },
+    {
+      "profile": 3,
+      "method": "without_years",
+      "low_grade_top3": [],
+      "missed_top5": []
+    },
+    {
+      "profile": 3,
+      "method": "without_context",
+      "low_grade_top3": [],
+      "missed_top5": []
+    },
+    {
+      "profile": 3,
+      "method": "evidence_lsa",
+      "low_grade_top3": [],
+      "missed_top5": []
+    }
+  ]
+}

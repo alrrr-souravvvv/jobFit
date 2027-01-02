@@ -1,0 +1,22 @@
+{
+"kind":"synthetic teaching examples, manually specified grades",
+"jobs":[
+["Web developer","Required: React and JavaScript. Preferred: CSS."],
+["Backend developer","Required: Python and SQL. Preferred: Docker."],
+["Senior backend engineer","Required: Python and SQL. Minimum 7 years experience."],
+["Analytics intern","Required: SQL and Excel. Preferred: Python."],
+["ML intern","Required: Python and PyTorch. Preferred: SQL."],
+["Platform engineer","Required: AWS and Kubernetes. Minimum 4 years experience."],
+["UI intern","Required: CSS and HTML. Preferred: React."],
+["Data intern","Required: Python or SQL. Preferred: Statistics."],
+["Java developer","Required: Java and Spring Boot."],
+["Full stack intern","Required: React and Python. Preferred: SQL."],
+["Mobile developer","Required: Kotlin and Android."],
+["Research scientist","Required: Python and PyTorch. Minimum 5 years experience."]
+],
+"profiles":[
+["Projects\nPython SQL Docker backend developer",0,[0,3,0,1,1,0,0,2,0,1,0,0]],
+["Projects\nReact JavaScript CSS HTML web developer",0,[3,0,0,0,0,0,3,0,0,1,0,0]],
+["Research\nPython PyTorch SQL Statistics machine learning",0,[0,2,0,1,3,0,0,3,0,1,0,0]],
+["Experience\nPython SQL Docker AWS Kubernetes backend developer",8,[0,3,3,0,0,3,0,0,0,0,0,1]]
+]}

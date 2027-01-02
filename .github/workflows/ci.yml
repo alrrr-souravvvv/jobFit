@@ -1,0 +1,43 @@
+name: JobFit checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements-dev.txt ruff==0.17.8 pytest-cov
+      - run: ruff check --select F,E9 jobfit/evidence.py jobfit/ranking.py jobfit/workspace.py jobfit/extra_boards.py jobfit/minilm.py scripts/setup_minilm.py evaluation scripts/benchmark.py scripts/audit_snapshot.py
+      - run: ruff format --check jobfit/evidence.py jobfit/ranking.py jobfit/workspace.py jobfit/extra_boards.py jobfit/minilm.py scripts/setup_minilm.py evaluation scripts/benchmark.py scripts/audit_snapshot.py
+      - run: python -m pytest --cov=jobfit --cov-report=term-missing
+      - run: python -m evaluation.evaluate
+      - run: python -m scripts.audit_snapshot
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t jobfit:test .
+      - name: Run offline app and check health
+        run: |
+          docker run --rm --network none jobfit:test python -c "from streamlit.testing.v1 import AppTest; a=AppTest.from_file('app.py', default_timeout=90).run(); assert not a.exception; a.radio(key='mode').set_value('Evidence v2').run(); assert not a.exception"
+          docker run -d --name jobfit -p 127.0.0.1:8501:8501 jobfit:test
+          trap 'docker logs jobfit; docker rm -f jobfit' EXIT
+          curl --fail --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8501/_stcore/health
+  embeddings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-onnx.txt -r requirements-dev.txt
+      - run: python -m scripts.setup_minilm
+      - run: JOBFIT_MODEL_DIR=.models/minilm python -m pytest tests/test_release.py

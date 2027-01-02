@@ -1,0 +1,13 @@
+*
+!app.py
+!requirements.txt
+!jobfit/
+!jobfit/*.py
+!data/
+!data/jobs_snapshot.json
+!data/features.json
+!assets/
+!assets/**
+!.streamlit/
+!.streamlit/config.toml
+**/__pycache__/

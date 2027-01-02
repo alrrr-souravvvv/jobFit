@@ -1,0 +1,3 @@
+-r requirements.txt
+# Optional local sentence embeddings. Use Python 3.11 or 3.12.
+sentence-transformers>=3.4,<6

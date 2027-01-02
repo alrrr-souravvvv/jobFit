@@ -1,0 +1,408 @@
+{
+  "snapshot": "2026-12-31T08:49:03Z",
+  "companies": 371,
+  "duplicates": 0,
+  "totals": {
+    "jobs": 1374,
+    "mid": 269,
+    "India": 783,
+    "over_30_days": 517,
+    "unknown": 257,
+    "senior": 763,
+    "entry": 85,
+    "short": 2,
+    "Worldwide": 27,
+    "Restricted": 181,
+    "Unclear": 383
+  },
+  "sources": {
+    "Greenhouse \u00b7 Groww": {
+      "jobs": 9,
+      "mid": 5,
+      "India": 9,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 5,
+      "unknown": 2,
+      "senior": 2
+    },
+    "Greenhouse \u00b7 Sigmoid": {
+      "jobs": 42,
+      "senior": 28,
+      "India": 42,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 34,
+      "mid": 11,
+      "entry": 1,
+      "unknown": 2
+    },
+    "Greenhouse \u00b7 Glance": {
+      "jobs": 11,
+      "unknown": 2,
+      "India": 11,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 10,
+      "mid": 3,
+      "senior": 6
+    },
+    "Greenhouse \u00b7 Observe.AI": {
+      "jobs": 1,
+      "senior": 1,
+      "India": 1,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 1
+    },
+    "Greenhouse \u00b7 InMobi": {
+      "jobs": 34,
+      "mid": 4,
+      "India": 34,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 25,
+      "senior": 27,
+      "unknown": 3
+    },
+    "Greenhouse \u00b7 Turing": {
+      "jobs": 8,
+      "senior": 7,
+      "India": 8,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 3,
+      "mid": 1
+    },
+    "Lever \u00b7 Meesho": {
+      "jobs": 61,
+      "mid": 26,
+      "India": 61,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 48,
+      "senior": 34,
+      "unknown": 1
+    },
+    "Lever \u00b7 Zeta": {
+      "jobs": 25,
+      "mid": 10,
+      "India": 25,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 22,
+      "unknown": 2,
+      "senior": 12,
+      "entry": 1
+    },
+    "Lever \u00b7 CRED": {
+      "jobs": 12,
+      "senior": 9,
+      "India": 12,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 7,
+      "mid": 1,
+      "entry": 2
+    },
+    "Lever \u00b7 Paytm": {
+      "jobs": 184,
+      "senior": 91,
+      "India": 184,
+      "short": 1,
+      "undated": 0,
+      "over_30_days": 162,
+      "mid": 54,
+      "unknown": 25,
+      "entry": 14
+    },
+    "Ashby \u00b7 Sarvam AI": {
+      "jobs": 48,
+      "senior": 19,
+      "India": 48,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 31,
+      "mid": 23,
+      "unknown": 5,
+      "entry": 1
+    },
+    "Ashby \u00b7 Atlan": {
+      "jobs": 5,
+      "senior": 3,
+      "India": 5,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 4,
+      "unknown": 1,
+      "mid": 1
+    },
+    "Workable \u00b7 Innovaccer": {
+      "jobs": 30,
+      "entry": 7,
+      "India": 30,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 12,
+      "senior": 14,
+      "unknown": 6,
+      "mid": 3
+    },
+    "Workable \u00b7 Weekday AI": {
+      "jobs": 26,
+      "mid": 7,
+      "India": 26,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 0,
+      "senior": 19
+    },
+    "Workable \u00b7 Digitals AI": {
+      "jobs": 4,
+      "entry": 2,
+      "India": 4,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 4,
+      "mid": 1,
+      "unknown": 1
+    },
+    "Workable \u00b7 Raydar": {
+      "jobs": 3,
+      "entry": 1,
+      "India": 3,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 3,
+      "mid": 1,
+      "senior": 1
+    },
+    "SmartRecruiters \u00b7 Swiggy": {
+      "jobs": 29,
+      "entry": 1,
+      "India": 29,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 0,
+      "senior": 9,
+      "unknown": 12,
+      "mid": 7
+    },
+    "SmartRecruiters \u00b7 ixigo": {
+      "jobs": 9,
+      "senior": 3,
+      "India": 9,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 3,
+      "mid": 4,
+      "unknown": 2
+    },
+    "SmartRecruiters \u00b7 Freshworks": {
+      "jobs": 26,
+      "mid": 3,
+      "India": 26,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 17,
+      "senior": 22,
+      "unknown": 1
+    },
+    "Greenhouse \u00b7 Twilio": {
+      "jobs": 7,
+      "senior": 5,
+      "India": 7,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 7,
+      "entry": 1,
+      "mid": 1
+    },
+    "Greenhouse \u00b7 GitLab": {
+      "jobs": 20,
+      "unknown": 8,
+      "Worldwide": 2,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 13,
+      "mid": 1,
+      "India": 17,
+      "senior": 11,
+      "Restricted": 1
+    },
+    "Greenhouse \u00b7 Elastic": {
+      "jobs": 1,
+      "senior": 1,
+      "India": 1,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 1
+    },
+    "Greenhouse \u00b7 Celonis": {
+      "jobs": 20,
+      "mid": 2,
+      "India": 20,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 19,
+      "unknown": 1,
+      "senior": 17
+    },
+    "Greenhouse \u00b7 Deliveroo": {
+      "jobs": 13,
+      "mid": 3,
+      "India": 13,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 8,
+      "senior": 9,
+      "unknown": 1
+    },
+    "Workable \u00b7 Mercari India": {
+      "jobs": 13,
+      "senior": 11,
+      "India": 13,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 11,
+      "entry": 1,
+      "unknown": 1
+    },
+    "SmartRecruiters \u00b7 NielsenIQ": {
+      "jobs": 30,
+      "senior": 11,
+      "India": 30,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 0,
+      "entry": 2,
+      "mid": 14,
+      "unknown": 3
+    },
+    "SmartRecruiters \u00b7 Nagarro": {
+      "jobs": 30,
+      "senior": 27,
+      "India": 30,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 21,
+      "mid": 2,
+      "entry": 1
+    },
+    "SmartRecruiters \u00b7 SIXT": {
+      "jobs": 5,
+      "senior": 4,
+      "India": 5,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 2,
+      "mid": 1
+    },
+    "SmartRecruiters \u00b7 Tieto": {
+      "jobs": 30,
+      "senior": 23,
+      "India": 30,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 13,
+      "mid": 3,
+      "entry": 1,
+      "unknown": 3
+    },
+    "SmartRecruiters \u00b7 SAP": {
+      "jobs": 29,
+      "entry": 2,
+      "India": 29,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 0,
+      "senior": 18,
+      "unknown": 6,
+      "mid": 3
+    },
+    "SmartRecruiters \u00b7 Sia": {
+      "jobs": 18,
+      "senior": 5,
+      "India": 18,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 16,
+      "mid": 12,
+      "unknown": 1
+    },
+    "Jobicy": {
+      "jobs": 100,
+      "mid": 18,
+      "Unclear": 35,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 0,
+      "senior": 59,
+      "Restricted": 65,
+      "unknown": 20,
+      "entry": 3
+    },
+    "Himalayas": {
+      "jobs": 60,
+      "senior": 25,
+      "Restricted": 30,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 0,
+      "unknown": 25,
+      "Unclear": 27,
+      "entry": 3,
+      "India": 3,
+      "mid": 7
+    },
+    "RemoteOK": {
+      "jobs": 100,
+      "senior": 68,
+      "Unclear": 22,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 0,
+      "Restricted": 75,
+      "mid": 13,
+      "unknown": 17,
+      "Worldwide": 3,
+      "entry": 2
+    },
+    "We Work Remotely": {
+      "jobs": 25,
+      "senior": 20,
+      "Restricted": 7,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 14,
+      "entry": 1,
+      "Unclear": 2,
+      "Worldwide": 16,
+      "unknown": 4
+    },
+    "Arbeitnow": {
+      "jobs": 296,
+      "senior": 140,
+      "Unclear": 296,
+      "short": 1,
+      "undated": 0,
+      "over_30_days": 0,
+      "entry": 37,
+      "mid": 22,
+      "unknown": 97
+    },
+    "Remotive": {
+      "jobs": 10,
+      "mid": 2,
+      "Restricted": 3,
+      "short": 0,
+      "undated": 0,
+      "over_30_days": 1,
+      "senior": 2,
+      "Unclear": 1,
+      "unknown": 5,
+      "Worldwide": 6,
+      "entry": 1
+    }
+  }
+}

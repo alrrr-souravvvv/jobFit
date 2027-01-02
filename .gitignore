@@ -21,3 +21,12 @@ venv/
 *.log
 .jobfit_usage.json
 .jobfit_usage.json.tmp
+
+.ruff_cache/
+evaluation/private/
+applications.json
+feedback.json
+.models/
+
+# Private chat log
+CONVERSATION.md

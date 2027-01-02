@@ -28,7 +28,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
-from urllib.parse import quote, urlsplit
+from urllib.parse import parse_qsl, quote, urlsplit
 
 import requests
 
@@ -620,7 +620,9 @@ def clean_url(value: Any) -> str:
 def _canonical_url(url: str) -> str:
     parts = urlsplit(url.strip().lower())
     path = parts.path.rstrip("/")
-    return f"{parts.netloc}{path}"
+    identifiers = sorted((k, v) for k, v in parse_qsl(parts.query)
+                         if k in {"id", "jobid", "job_id", "gh_jid", "requisitionid", "jk"})
+    return f"{parts.netloc}{path}" + (repr(identifiers) if identifiers else "")
 
 
 def date_only(value: Any) -> str:
@@ -755,7 +757,7 @@ def canonical_role_key(job: Job) -> Tuple[str, str, str]:
 def dedupe_jobs(jobs: Iterable[Job]) -> List[Job]:
     """Drop duplicate jobs, preserving the first occurrence (use priority order)."""
     seen_urls = set()
-    seen_roles = set()
+    seen_roles = {}
     unique: List[Job] = []
     for job in jobs:
         url_key = _canonical_url(job.url) if job.url else ""
@@ -763,11 +765,13 @@ def dedupe_jobs(jobs: Iterable[Job]) -> List[Job]:
             continue
         role_key = canonical_role_key(job)
         if role_key[0] != "unknown company" and role_key in seen_roles:
-            continue
+            prior = seen_roles[role_key]
+            if not (job.source == prior.source and job.id and prior.id and job.id != prior.id):
+                continue
         if url_key:
             seen_urls.add(url_key)
         if role_key[0] != "unknown company":
-            seen_roles.add(role_key)
+            seen_roles[role_key] = job
         unique.append(job)
     return unique
 
