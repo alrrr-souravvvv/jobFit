@@ -30,7 +30,7 @@ jobs:
           docker run --rm --network none jobfit:test python -c "from streamlit.testing.v1 import AppTest; a=AppTest.from_file('app.py', default_timeout=90).run(); assert not a.exception; a.radio(key='mode').set_value('Evidence v2').run(); assert not a.exception"
           docker run -d --name jobfit -p 127.0.0.1:8501:8501 jobfit:test
           trap 'docker logs jobfit; docker rm -f jobfit' EXIT
-          curl --fail --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8501/_stcore/health
+          curl --fail --retry 15 --retry-connrefused --retry-all-errors --retry-delay 2 http://127.0.0.1:8501/_stcore/health
   embeddings:
     runs-on: ubuntu-latest
     steps:
